@@ -11,11 +11,10 @@ const client = new MongoClient(uri);
 await client.connect();
 console.log('Connected to MongoDB Atlas!');
 
-const db = client.db('myDatabase');
-const collection = db.collection('items');
+const db = client.db('chatAppDB');
+const messagesCollection = db.collection('messages');
 
 const server = http.createServer(async (req, res) => {
-  // Allow React to talk to this server (CORS)
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
@@ -25,22 +24,22 @@ const server = http.createServer(async (req, res) => {
     return res.end();
   }
 
-  // 1. GET: Fetch all items from MongoDB
-  if (req.url === '/api/items' && req.method === 'GET') {
-    const items = await collection.find({}).toArray();
+  // GET: Fetch all chat messages
+  if (req.url === '/api/messages' && req.method === 'GET') {
+    const messages = await messagesCollection.find({}).toArray();
     res.writeHead(200, { 'Content-Type': 'application/json' });
-    return res.end(JSON.stringify(items));
+    return res.end(JSON.stringify(messages));
   }
 
-  // 2. POST: Save a new item to MongoDB
-  if (req.url === '/api/items' && req.method === 'POST') {
+  // POST: Save a new chat message
+  if (req.url === '/api/messages' && req.method === 'POST') {
     let body = '';
     req.on('data', (chunk) => { body += chunk.toString(); });
     req.on('end', async () => {
-      const newItem = JSON.parse(body);
-      const result = await collection.insertOne(newItem);
+      const newMsg = JSON.parse(body);
+      const result = await messagesCollection.insertOne(newMsg);
       res.writeHead(201, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ _id: result.insertedId, ...newItem }));
+      res.end(JSON.stringify({ _id: result.insertedId, ...newMsg }));
     });
     return;
   }
