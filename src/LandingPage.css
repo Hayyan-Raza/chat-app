@@ -33,7 +33,8 @@ ul{
 
 li{
     list-style: none;
-     gap: 25px;
+    gap: 25px;
+    font-size: 14px; 
 }
 
 li > a{
@@ -64,19 +65,48 @@ li > a{
 
 
 
+ /* CENTER DIV STARTS HERE  */
+
+ .container-cen {
+    display: flex;
+    width: 100%;
+    min-height: 80vh;
+    align-items: center;
+    justify-content: center;
+}
+
+
+ .heading {
+    text-align: center;
+    padding: 0 20px;
+    width: 100%;
+    max-width: 700px;
+}
 
 .heading > h1 {
-    color:black;
+    color: black;
     font-weight: 700;
+    line-height: 0.6; 
+    margin-bottom: 16px;
 }
 
 .heading > h1 > span {
-    color: rgb(149, 61, 255);
+    background: linear-gradient(90deg, rgb(149, 61, 255), #7f1eff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+
+    display: block; 
+    margin-top: 8px;       /* Adds clean breathing room between the two lines */
+    padding-bottom: 0.2em; /* Prevents 'y' and 'p' from clipping at the bottom */
 }
 
-
-.container-cen{
-    display: flex;
-    width: 50%;
-  
+.heading > p {
+    color: black;
+    font-weight: 400;
+    max-width: 450px;
+    margin: 0 auto; /* Centers the paragraph block directly under the heading */
+    font-size: 14px;
+    line-height: 1.5;
 }
