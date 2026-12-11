@@ -70,7 +70,7 @@ li > a{
  .container-cen {
     display: flex;
     width: 100%;
-    min-height: 80vh;
+    /* min-height: 80vh; */
     align-items: center;
     justify-content: center;
 }
@@ -109,4 +109,18 @@ li > a{
     margin: 0 auto; /* Centers the paragraph block directly under the heading */
     font-size: 14px;
     line-height: 1.5;
+}
+
+
+
+.mascot-container{
+    margin-bottom: -20px;
+    z-index: 0;
+}
+
+
+
+.pixel-grid-container{
+    z-index: 100;
+    background-color: white;
 }

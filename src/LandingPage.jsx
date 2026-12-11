@@ -2,6 +2,8 @@ import { useState } from "react";
 import "./LandingPage.css";
 import '@fontsource-variable/mona-sans';
 import logo from "./assets/logo_mascot.png";
+import MascotCanvas from "./MascotCanvas";
+import PixelGrid from "./PixelGrid";
 
 export default function LandingPage() {
 
@@ -27,6 +29,19 @@ export default function LandingPage() {
             </div>
         </div>
     
+
+
+
+        <div className="mascot-container">
+        <MascotCanvas />  
+        {/* Model is used here (we need to optmize it for later) */}
+        {/* <p>Model is here</p> */}
+        </div>
+
+
+        <div className="pixel-grid-container">
+            <PixelGrid/>
+        </div>
     </>
     
 )
