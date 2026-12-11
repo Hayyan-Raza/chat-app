@@ -1,0 +1,82 @@
+*{
+
+}
+body {
+  /* font-family: 'Mona Sans Variable', sans-serif; */
+  font-family: 'ping-font';
+}
+.container-fluid{
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 20px;
+    align-items: center;
+}
+
+.navbar-brand{
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: black;
+    font-weight: 800;
+}
+
+.logo{
+    height: 70px;
+}
+
+ul{
+    display: flex;
+    gap: 25px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+li{
+    list-style: none;
+     gap: 25px;
+}
+
+li > a{
+    text-decoration: none;
+    color: black;
+}
+
+.sign-in{
+    border: 1px solid black;
+    padding: 5px 10px;
+    color: black;
+    background-color: white;
+    border-radius: 15px;
+}
+
+
+.sign-up{
+    border: 1px solid rgba(0, 0, 0, 0);
+    padding: 5px 10px;
+    background-color: rgb(149, 61, 255);
+    border-radius: 15px;
+}
+
+.sign-up > a{
+    color: white;
+}
+
+
+
+
+
+.heading > h1 {
+    color:black;
+    font-weight: 700;
+}
+
+.heading > h1 > span {
+    color: rgb(149, 61, 255);
+}
+
+
+.container-cen{
+    display: flex;
+    width: 50%;
+  
+}

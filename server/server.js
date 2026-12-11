@@ -4,15 +4,16 @@ import { MongoClient } from 'mongodb';
 const uri = process.env.MONGODB_URI;
 if (!uri) {
   console.error('Error: MONGODB_URI is missing in .env');
-  process.exit(1);
+  process.exit(1); //exit the process with an error code
 }
 
-const client = new MongoClient(uri);
-await client.connect();
+const client = new MongoClient(uri); //creating an instance of MongoClient to connect to the MongoDB database
+await client.connect(); 
 console.log('Connected to MongoDB Atlas!');
 
 const db = client.db('chatAppDB');
 const messagesCollection = db.collection('messages');
+const usersCollection = db.collection('users');
 
 const server = http.createServer(async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -42,6 +43,22 @@ const server = http.createServer(async (req, res) => {
       res.end(JSON.stringify({ _id: result.insertedId, ...newMsg }));
     });
     return;
+  }
+
+
+  //create a user 
+
+  if (req.url === '/api/createuser' && req.method === 'POST') {
+    let body = '';
+    
+    req.on('data', (chunk) => { body += chunk.toString(); });
+    req.on('end', async () => {
+      const newUser = JSON.parse(body);
+      const result = await usersCollection.insertOne(newUser);
+      res.writeHead(201, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ _id: result.insertedId, ...newUser }));
+    });
+  
   }
 
   res.writeHead(404, { 'Content-Type': 'application/json' });
