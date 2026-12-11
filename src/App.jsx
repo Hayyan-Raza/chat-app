@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import "./App.css";
 import { Route, BrowserRouter, Routes} from "react-router-dom";
 import LandingPage from "./Pages/LandingPage";
+import SignIn from "./Pages/SignIn";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 

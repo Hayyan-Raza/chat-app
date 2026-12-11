@@ -4,23 +4,26 @@ import logo from "../assets/logo_mascot.png";
 import MascotCanvas from "../Components/MascotCanvas";
 import PixelGrid from "../Components/PixelGrid";
 import "../css/LandingPage.css";
+import Navbar from "../Components/Navbar";
 
 export default function LandingPage() {
 
     return(<>
         
-        <nav>
+        {/* <nav>
             <div className="container-fluid">
                 <a className="navbar-brand" href="#"> <img src={logo} className="logo" alt="Logo" /> </a>
                     <ul>
                         <li><a href="#">Home</a></li>
                         <li><a href="#">About</a></li>
                         <li className="sign-in"><a href="#">Sign In</a></li>
-                        {/* <li className="sign-in"><a href="#">Sign In</a></li> */}
+                        
                     </ul>
             </div>
-        </nav>
+        </nav> */}
         
+
+        <Navbar/>
 
         <div className="container-cen">
             <div className="heading">
