@@ -1,0 +1,83 @@
+/* Centers the card on the page */
+.card-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-top: 40px;
+}
+
+/* Styles the actual white card box */
+.card {
+  width: 100%;
+  max-width: 380px;
+  padding: 24px;
+  border-radius: 20px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+
+/* Stacks form elements cleanly with space */
+.form-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+
+.toggle{
+    justify-content: center;
+    display: flex;
+    background-color: #f0eded;
+    border-radius: 8px;
+    border: 1px solid #cccccc00;
+    padding: 4px;
+}
+
+.toggle > button {
+    padding: 8px 45px;
+    border: none;
+
+    border-radius: 8px;
+    gap: 8px;
+}
+
+.active{
+    background-color: #953dff;
+    color: #ffffff;
+}
+
+/* Stacks each label above its input box */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input-group input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+/* Puts the checkbox next to the text instead of above it */
+.checkbox-group {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+
+.Submit{
+    background-color: #953dff;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    cursor: pointer;
+}
