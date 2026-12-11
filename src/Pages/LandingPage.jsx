@@ -1,9 +1,9 @@
 import { useState } from "react";
-import "./LandingPage.css";
 import '@fontsource-variable/mona-sans';
-import logo from "./assets/logo_mascot.png";
-import MascotCanvas from "./MascotCanvas";
-import PixelGrid from "./PixelGrid";
+import logo from "../assets/logo_mascot.png";
+import MascotCanvas from "../Components/MascotCanvas";
+import PixelGrid from "../Components/PixelGrid";
+import "../css/LandingPage.css";
 
 export default function LandingPage() {
 
@@ -15,8 +15,8 @@ export default function LandingPage() {
                     <ul>
                         <li><a href="#">Home</a></li>
                         <li><a href="#">About</a></li>
-                        <li className="sign-up"><a href="#">Sign Up</a></li>
                         <li className="sign-in"><a href="#">Sign In</a></li>
+                        {/* <li className="sign-in"><a href="#">Sign In</a></li> */}
                     </ul>
             </div>
         </nav>
@@ -26,6 +26,10 @@ export default function LandingPage() {
             <div className="heading">
                 <h1>Conversation that <span>moves at your speed.</span> </h1>
                 <p>The delightful, instant workspace chat built to keep your team in sync, in flow, and in touch.</p>
+            </div>
+
+            <div className="btn-sign-up">
+                <button className="sign-up">Get Started</button>
             </div>
         </div>
     
@@ -39,8 +43,8 @@ export default function LandingPage() {
         </div>
 
 
-        <div className="pixel-grid-container">
-            <PixelGrid/>
+        <div className="pixel-grid-container"  >
+            <PixelGrid size={6}/>
         </div>
     </>
     

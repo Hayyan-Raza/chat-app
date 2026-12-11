@@ -7,8 +7,8 @@ body {
 }
 .container-fluid{
     display: flex;
-    justify-content: space-between;
-    padding: 10px 20px;
+    justify-content: space-around;
+    padding: 10px 0px;
     align-items: center;
 }
 
@@ -45,21 +45,9 @@ li > a{
 .sign-in{
     border: 1px solid black;
     padding: 5px 10px;
-    color: black;
+    color: rgb(255, 255, 255);
     background-color: white;
     border-radius: 15px;
-}
-
-
-.sign-up{
-    border: 1px solid rgba(0, 0, 0, 0);
-    padding: 5px 10px;
-    background-color: rgb(149, 61, 255);
-    border-radius: 15px;
-}
-
-.sign-up > a{
-    color: white;
 }
 
 
@@ -71,6 +59,7 @@ li > a{
     display: flex;
     width: 100%;
     /* min-height: 80vh; */
+    flex-direction: column;
     align-items: center;
     justify-content: center;
 }
@@ -87,6 +76,7 @@ li > a{
     color: black;
     font-weight: 700;
     line-height: 0.6; 
+    font-size: 45px;
     margin-bottom: 16px;
 }
 
@@ -103,7 +93,7 @@ li > a{
 }
 
 .heading > p {
-    color: black;
+    color: rgb(72, 72, 72);
     font-weight: 400;
     max-width: 450px;
     margin: 0 auto; /* Centers the paragraph block directly under the heading */
@@ -114,13 +104,49 @@ li > a{
 
 
 .mascot-container{
+    position: relative;
     margin-bottom: -20px;
-    z-index: 0;
+    z-index: -2;
 }
 
 
 
-.pixel-grid-container{
-    z-index: 100;
-    background-color: white;
+.pixel-grid-container {
+  position: relative;
+  border-top: none; /* Remove your existing solid red border */
+  background-color: white;
+  z-index: 5;
+}
+
+.pixel-grid-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    #8250df 0%,   #8250df 20%,   /* Purple */
+    #54aeff 20%,  #54aeff 40%,   /* Blue */
+    #239a3b 40%,  #239a3b 60%,   /* Green */
+    #7bc96f 60%,  #7bc96f 80%,   /* Light Green */
+    #d97706 80%,  #d97706 100%   /* Orange */
+  );
+}
+
+
+/* Sign Up Button After heading  */
+
+
+.sign-up{
+
+    margin-top: 20px;
+    border: none;
+ padding: 10px 20px;
+ border-radius: 10px;
+ color: white;
+ background :rgb(149, 61, 255);
+
 }

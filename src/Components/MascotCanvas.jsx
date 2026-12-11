@@ -3,8 +3,7 @@ import { Canvas, useLoader, useFrame } from '@react-three/fiber';
 import { Center, Environment } from '@react-three/drei';
 import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader';
 import * as THREE from 'three';
-import model from './assets/mascot.fbx';
-
+import model from '../assets/mascot.fbx';
 function Model() {
   const fbx = useLoader(FBXLoader, model);
   const groupRef = useRef();

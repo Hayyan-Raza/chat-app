@@ -1,10 +1,16 @@
 import { useEffect, useState } from "react";
 import "./App.css";
-import LandingPage from "./LandingPage";
+import { Route, BrowserRouter, Routes} from "react-router-dom";
+import LandingPage from "./Pages/LandingPage";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 export default function App() {
+
+
+  // BLAH BLAH Calling API And Stuff
+
+
   // const [name, setName] = useState("Hayyan");
   // const [text, setText] = useState("");
   // const [messages, setMessages] = useState([]);
@@ -91,8 +97,13 @@ export default function App() {
     // </div>
 
     <>
-    
-    <LandingPage/>
+    {/*  Defining Routes for app  */}
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/sign-in" element={<SignIn />} />
+        </Routes>
+      </BrowserRouter>
     
     </>
   );
