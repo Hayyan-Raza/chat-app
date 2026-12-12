@@ -139,7 +139,7 @@ li > a{
 
 
 .sign-up{
-
+    cursor: pointer;
     margin-top: 20px;
     border: none;
  padding: 10px 20px;

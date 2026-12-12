@@ -3,9 +3,28 @@ import mascot from "../assets/mascot-peaking.png";
 import Navbar from "../Components/Navbar";
 import logo from "../assets/logo_mascot.png";
 import "../css/sign-in.css";
+import {useGoogleLogin} from '@react-oauth/google';
 
 export default function SignIn(){
  const [activeTab, setActiveTab] = useState("signup");
+
+// Login with Google Setup here !!
+
+   const handleGoogleAuth = useGoogleLogin({
+    onSuccess: async (tokenResponse) => {
+      // Send the access_token to your Node.js backend
+      const res = await fetch('http://localhost:5000/api/auth/google', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ access_token: tokenResponse.access_token }),
+      });
+      const data = await res.json();
+      console.log('Logged in user:', data);
+    },
+    onError: (error) => console.log('Google Login Failed:', error),
+  });
+
+
     return(
 
         <>
@@ -65,9 +84,20 @@ export default function SignIn(){
         </span>
       </label>
 
-      <button type="submit" className="Submit">Submit</button>
+      <button type="submit" className="Submit">Create Account</button>
+      
+      
+      <button type="button" onClick={() => handleGoogleAuth()}>
+      Sign In With Google
+    </button>
+
+      
        {/* {activeTab === "signup" ? "Sign Up" : "Sign In"} */}
+
+
+       
     </form>
+
   </div>
 </div>
 

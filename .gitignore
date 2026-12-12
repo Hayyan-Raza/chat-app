@@ -25,3 +25,6 @@ dist-ssr
 
 // env ko commit nahi krna hai written by me not AI heheh
 *.env
+
+# Ignore credentials
+credentials/credentials.json

@@ -5,6 +5,7 @@ import MascotCanvas from "../Components/MascotCanvas";
 import PixelGrid from "../Components/PixelGrid";
 import "../css/LandingPage.css";
 import Navbar from "../Components/Navbar";
+import { Link } from "react-router-dom";
 
 export default function LandingPage() {
 
@@ -32,7 +33,7 @@ export default function LandingPage() {
             </div>
 
             <div className="btn-sign-up">
-                <button className="sign-up">Get Started</button>
+                <Link to="/sign-in"><button className="sign-up">Get Started</button></Link>
             </div>
         </div>
     
