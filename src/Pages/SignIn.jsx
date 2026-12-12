@@ -90,7 +90,7 @@ export default function SignIn(){
       <button type="button" onClick={() => handleGoogleAuth()}>
       Sign In With Google
     </button>
-
+{authError && <p style={{ color: "crimson" }}>{authError}</p>}
       
        {/* {activeTab === "signup" ? "Sign Up" : "Sign In"} */}
 
