@@ -3,7 +3,7 @@ import "./App.css";
 import { Route, BrowserRouter, Routes} from "react-router-dom";
 import LandingPage from "./Pages/LandingPage";
 import SignIn from "./Pages/SignIn";
-
+import Dashboard from "./Pages/Dashboard";
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 export default function App() {
@@ -103,6 +103,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/sign-in" element={<SignIn />} />
+          <Route path="/dashboard" element={<Dashboard />} />
         </Routes>
       </BrowserRouter>
     

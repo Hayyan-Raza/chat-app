@@ -16,7 +16,7 @@ if (!googleClientId) {
       'utf8'
     );
     const creds = JSON.parse(credsRaw);
-    googleClientId = creds?.web?.client_id;
+    googleClientId = creds?.web?.client_id || creds?.installed?.client_id;
   } catch (err) {
     console.error('Error: Could not load GOOGLE_CLIENT_ID or credentials.json:', err.message);
     process.exit(1);
@@ -128,6 +128,21 @@ const server = http.createServer(async (req, res) => {
 
       // 3. Check if user already exists in MongoDB
       let user = await usersCollection.findOne({ email: googleUser.email });
+
+
+      if (user && !user.googleId && googleUser.sub) {
+  await usersCollection.updateOne(
+    { _id: user._id },
+    {
+      $set: {
+        googleId: googleUser.sub,
+        avatar: user.avatar || googleUser.picture,
+      },
+    }
+  );
+  user.googleId = googleUser.sub;
+  user.avatar = user.avatar || googleUser.picture;
+}
 
       // 4. If new user, insert into MongoDB
       if (!user) {

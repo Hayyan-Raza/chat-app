@@ -4,26 +4,44 @@ import Navbar from "../Components/Navbar";
 import logo from "../assets/logo_mascot.png";
 import "../css/sign-in.css";
 import {useGoogleLogin} from '@react-oauth/google';
+import { useNavigate } from "react-router-dom";
 
-export default function SignIn(){
- const [activeTab, setActiveTab] = useState("signup");
 
-// Login with Google Setup here !!
 
-   const handleGoogleAuth = useGoogleLogin({
+export default function SignIn() {
+  const [activeTab, setActiveTab] = useState("signup");
+  const [authError, setAuthError] = useState("");
+  const navigate = useNavigate();
+
+  const handleGoogleAuth = useGoogleLogin({
     onSuccess: async (tokenResponse) => {
-      // Send the access_token to your Node.js backend
-      const res = await fetch('http://localhost:5000/api/auth/google', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ access_token: tokenResponse.access_token }),
-      });
-      const data = await res.json();
-      console.log('Logged in user:', data);
-    },
-    onError: (error) => console.log('Google Login Failed:', error),
-  });
+      setAuthError("");
+      try {
+        const res = await fetch("http://localhost:5000/api/auth/google", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ access_token: tokenResponse.access_token }),
+        });
 
+        const data = await res.json();
+
+        if (!res.ok || !data.user) {
+          setAuthError(data.error || "Google sign-in failed.");
+          return;
+        }
+
+        localStorage.setItem("user", JSON.stringify(data.user));
+        navigate("/dashboard", { replace: true });
+      } catch (err) {
+        console.error("Google login request failed:", err);
+        setAuthError("Could not reach the server. Please try again.");
+      }
+    },
+    onError: (error) => {
+      console.log("Google Login Failed:", error);
+      setAuthError("Google sign-in was cancelled or failed.");
+    },
+  });
 
     return(
 
